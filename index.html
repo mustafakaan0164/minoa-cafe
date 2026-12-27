@@ -1,1 +1,945 @@
 
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Minoa Café - Özenle hazırlanan kahveler, taze lezzetler ve keyifli anlar.">
+  <meta name="theme-color" content="#f8f6f1">
+  <title>MINOA CAFÉ | Kahvenin Sade Hali</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f8f6f1;
+      --white: #fffefa;
+      --dark: #292820;
+      --muted: #77766c;
+      --brown: #806448;
+      --line: #e8e3d9;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--dark);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    .topbar {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 8px;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248,246,241,.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .navbar {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 600;
+      letter-spacing: 3px;
+    }
+
+    .logo span {
+      color: var(--brown);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+      font-size: 13px;
+    }
+
+    .nav-links a:hover {
+      color: var(--brown);
+    }
+
+    .nav-cta, .btn {
+      background: var(--dark);
+      color: white;
+      padding: 13px 23px;
+      border: 1px solid var(--dark);
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .nav-cta:hover, .btn:hover {
+      background: var(--brown);
+      border-color: var(--brown);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: none;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 630px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 55px;
+      padding: 70px 0;
+    }
+
+    .eyebrow {
+      color: var(--brown);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: clamp(48px, 6vw, 76px);
+      max-width: 560px;
+    }
+
+    h1 span {
+      color: var(--brown);
+      font-style: italic;
+    }
+
+    .hero-text {
+      color: var(--muted);
+      max-width: 420px;
+      margin: 25px 0 32px;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .hero-image {
+      height: 490px;
+      position: relative;
+    }
+
+    .hero-image img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .image-note {
+      position: absolute;
+      bottom: 20px;
+      left: -25px;
+      background: var(--white);
+      padding: 17px 23px;
+      font-family: var(--serif);
+      font-size: 17px;
+    }
+
+    .intro {
+      padding: 75px 0;
+      background: var(--white);
+      text-align: center;
+    }
+
+    .intro h2, .section-heading h2 {
+      font-size: clamp(34px, 4vw, 48px);
+    }
+
+    .intro p {
+      max-width: 610px;
+      margin: 20px auto 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    section.menu-section, section.about, section.gallery,
+    section.reservation, section.contact {
+      padding: 105px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 14px;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 42px;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      padding: 10px 20px;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--dark);
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--dark);
+      border-color: var(--dark);
+      color: white;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .menu-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      transition: .25s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px #2928200d;
+    }
+
+    .menu-card img {
+      height: 210px;
+    }
+
+    .menu-info {
+      padding: 22px;
+    }
+
+    .menu-info h3 {
+      font-size: 22px;
+    }
+
+    .menu-info p {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 9px 0 16px;
+    }
+
+    .price {
+      color: var(--brown);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .about {
+      background: #eeebe3;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 75px;
+      align-items: center;
+    }
+
+    .about-grid img {
+      height: 450px;
+    }
+
+    .about-copy h2 {
+      font-size: clamp(36px, 4vw, 52px);
+      margin-bottom: 24px;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 17px;
+      line-height: 1.9;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      grid-template-rows: 220px 220px;
+      gap: 15px;
+    }
+
+    .gallery-grid img {
+      height: 100%;
+    }
+
+    .gallery-grid img:first-child {
+      grid-row: span 2;
+    }
+
+    .reservation {
+      background: var(--white);
+    }
+
+    .reservation-wrap {
+      max-width: 760px;
+      margin: auto;
+    }
+
+    .reservation-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 14px;
+      outline: none;
+      color: var(--dark);
+    }
+
+    .field input:focus, .field select:focus,
+    .field textarea:focus {
+      border-color: var(--brown);
+    }
+
+    .field textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .reservation-form .btn {
+      grid-column: 1 / -1;
+      width: 100%;
+    }
+
+    .form-note {
+      grid-column: 1 / -1;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .contact {
+      background: #eeebe3;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+      text-align: center;
+    }
+
+    .contact-card {
+      padding: 25px;
+    }
+
+    .contact-card h3 {
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+
+    .contact-card p, .contact-card a {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 55px 0 25px;
+      text-align: center;
+    }
+
+    footer .logo {
+      margin-bottom: 12px;
+    }
+
+    footer p {
+      color: #c6c2b7;
+      font-size: 12px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #ffffff20;
+      margin-top: 35px;
+      padding-top: 20px;
+    }
+
+    .back-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      border: 0;
+      background: var(--dark);
+      color: white;
+      cursor: pointer;
+      display: none;
+      z-index: 50;
+      font-size: 19px;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 55px 0;
+      }
+
+      .hero-image {
+        height: 390px;
+      }
+
+      .image-note {
+        left: 12px;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .about-grid img {
+        height: 350px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        min-height: 68px;
+      }
+
+      .logo {
+        font-size: 23px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 25px;
+        background: var(--bg);
+        flex-direction: column;
+        gap: 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      h1 {
+        font-size: 49px;
+      }
+
+      .hero-image {
+        height: 320px;
+      }
+
+      section.menu-section, section.about, section.gallery,
+      section.reservation, section.contact {
+        padding: 75px 0;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-card img {
+        height: 230px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 180px 180px;
+      }
+
+      .gallery-grid img:first-child {
+        grid-row: auto;
+      }
+
+      .reservation-form {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full, .reservation-form .btn,
+      .form-note {
+        grid-column: auto;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    HER FİNCANDA ÖZEN, HER AN'DA KEYİF
+  </div>
+
+  <header>
+    <div class="container navbar">
+      <a href="#home" class="logo">MINOA<span>.</span></a>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Menüyü aç" aria-expanded="false">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Ana Sayfa</a></li>
+        <li><a href="#menu">Menümüz</a></li>
+        <li><a href="#about">Hikâyemiz</a></li>
+        <li><a href="#gallery">Galeri</a></li>
+        <li><a href="#contact">İletişim</a></li>
+      </ul>
+
+      <a href="#reservation" class="nav-cta">REZERVASYON</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero" id="home">
+      <div>
+        <div class="eyebrow">MINOA CAFÉ'YE HOŞ GELDİNİZ</div>
+        <h1>Kahvenin en <span>sade</span> hali.</h1>
+        <p class="hero-text">
+          Günün telaşına küçük bir mola verin.
+          Özenle hazırlanan kahveler, taze lezzetler
+          ve huzurlu bir atmosfer sizi bekliyor.
+        </p>
+        <a href="#menu" class="btn">MENÜMÜZÜ KEŞFEDİN →</a>
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1100&q=85"
+          alt="Sıcak ve modern kafe ortamı">
+        <div class="image-note">A little moment of peace.</div>
+      </div>
+    </section>
+
+    <section class="intro">
+      <div class="container">
+        <div class="eyebrow">BİZİ FARKLI KILAN</div>
+        <h2>Güzel anlar, güzel tatlar.</h2>
+        <p>
+          Bizim için kahve yalnızca bir içecek değil,
+          güzel anların başlangıcıdır. Her ayrıntıda
+          sadeliği, kaliteyi ve samimiyeti önemsiyoruz.
+        </p>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">LEZZETLİ BİR MOLA</div>
+          <h2>Menümüz</h2>
+          <p>Her damak zevkine özel küçük mutluluklar.</p>
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Tümü</button>
+          <button class="filter-btn" data-filter="coffee">Kahveler</button>
+          <button class="filter-btn" data-filter="food">Yiyecekler</button>
+          <button class="filter-btn" data-filter="dessert">Tatlılar</button>
+        </div>
+
+        <div class="menu-grid">
+
+          <article class="menu-card" data-category="coffee">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80" alt="Latte kahve">
+            <div class="menu-info">
+              <h3>Classic Latte</h3>
+              <p>Espresso ve kremsi süt dokunuşu.</p>
+              <span class="price">₺120</span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="coffee">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80" alt="Cappuccino">
+            <div class="menu-info">
+              <h3>Cappuccino</h3>
+              <p>Dengeli espresso ve süt köpüğü.</p>
+              <span class="price">₺130</span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="coffee">
+            <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80" alt="Soğuk kahve">
+            <div class="menu-info">
+              <h3>Iced Coffee</h3>
+              <p>Serinletici, yumuşak içimli kahve.</p>
+              <span class="price">₺140</span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="food">
+            <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=700&q=80" alt="Kahvaltı tabağı">
+            <div class="menu-info">
+              <h3>Breakfast Plate</h3>
+              <p>Güne güzel başlamak için özel tabak.</p>
+              <span class="price">₺240</span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="food">
+            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80" alt="Sandviç">
+            <div class="menu-info">
+              <h3>Fresh Sandwich</h3>
+              <p>Taze malzemelerle hazırlanmış sandviç.</p>
+              <span class="price">₺190</span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="dessert">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80" alt="Çikolatalı pasta">
+            <div class="menu-info">
+              <h3>Chocolate Cake</h3>
+              <p>Yoğun çikolatalı özel pasta.</p>
+              <span class="price">₺160</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <img
+          src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=85"
+          alt="Kahve hazırlama anı">
+
+        <div class="about-copy">
+          <div class="eyebrow">BİZİM HİKÂYEMİZ</div>
+          <h2>Her şey güzel bir kahveyle başladı.</h2>
+          <p>
+            MINOA, sıradan anları güzelleştirmek için
+            tasarlanmış bir buluşma noktasıdır.
+          </p>
+          <p>
+            Kahvemizin kalitesinden mekânımızın
+            atmosferine kadar her ayrıntıda sadeliği
+            ve özeni bir araya getiriyoruz.
+          </p>
+          <a href="#contact" class="btn">BİZE ULAŞIN</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">MINOA'DAN KARELER</div>
+          <h2>Atmosferimizi keşfedin.</h2>
+        </div>
+
+        <div class="gallery-grid">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80" alt="Kahve sunumu">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80" alt="Espresso">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=700&q=80" alt="Kafe iç mekân">
+          <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80" alt="Taze kruvasan">
+          <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=700&q=80" alt="Kahve ve tatlı">
+        </div>
+      </div>
+    </section>
+
+    <section class="reservation" id="reservation">
+      <div class="container reservation-wrap">
+        <div class="section-heading">
+          <div class="eyebrow">SİZİ BEKLİYORUZ</div>
+          <h2>Bir masa ayıralım.</h2>
+          <p>Rezervasyon talebinizi bize iletin.</p>
+        </div>
+
+        <form class="reservation-form" id="reservationForm">
+          <div class="field">
+            <label for="name">Adınız Soyadınız</label>
+            <input id="name" name="name" required maxlength="80" placeholder="Adınız Soyadınız">
+          </div>
+
+          <div class="field">
+            <label for="phone">Telefon Numaranız</label>
+            <input id="phone" name="phone" type="tel" required maxlength="25" placeholder="05XX XXX XX XX">
+          </div>
+
+          <div class="field">
+            <label for="date">Rezervasyon Tarihi</label>
+            <input id="date" name="date" type="date" required>
+          </div>
+
+          <div class="field">
+            <label for="time">Saat</label>
+            <select id="time" name="time" required>
+              <option value="">Saat seçin</option>
+              <option>09:00</option>
+              <option>10:00</option>
+              <option>11:00</option>
+              <option>12:00</option>
+              <option>13:00</option>
+              <option>14:00</option>
+              <option>15:00</option>
+              <option>16:00</option>
+              <option>17:00</option>
+              <option>18:00</option>
+              <option>19:00</option>
+              <option>20:00</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="people">Kişi Sayısı</label>
+            <select id="people" name="people" required>
+              <option value="">Kişi sayısı</option>
+              <option>1 kişi</option>
+              <option>2 kişi</option>
+              <option>3 kişi</option>
+              <option>4 kişi</option>
+              <option>5 kişi</option>
+              <option>6 kişi</option>
+              <option>7+ kişi</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="message">Eklemek istedikleriniz (isteğe bağlı)</label>
+            <textarea id="message" name="message" maxlength="500" placeholder="Notunuz..."></textarea>
+          </div>
+
+          <button type="submit" class="btn">REZERVASYON TALEBİ GÖNDER →</button>
+          <p class="form-note">
+            Bu demo formu e-posta uygulamanız üzerinden talep taslağı oluşturur.
+            Rezervasyon, işletmenin onayıyla kesinleşir.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">BİZİ ZİYARET EDİN</div>
+          <h2>Görüşmek üzere.</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Adresimiz</h3>
+            <p>Örnek adres, Adana / Türkiye</p>
+          </div>
+
+          <div class="contact-card">
+            <h3>Çalışma Saatleri</h3>
+            <p>Her gün: 09.00 – 22.00</p>
+          </div>
+
+          <div class="contact-card">
+            <h3>İletişim</h3>
+            <p>demo@minoacafe.com</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="logo">MINOA<span>.</span></div>
+      <p>Good coffee. Slow moments. Beautiful days.</p>
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> MINOA CAFÉ. Demo web sitesi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="Yukarı çık">↑</button>
+
+  <script>
+    // Mobil menü
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Menü filtreleme
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const menuCards = document.querySelectorAll(".menu-card");
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+
+        const category = button.dataset.filter;
+
+        menuCards.forEach(card => {
+          card.style.display =
+            category === "all" || card.dataset.category === category
+              ? ""
+              : "none";
+        });
+      });
+    });
+
+    // Rezervasyon tarihi: geçmiş tarihleri engelle
+    const dateInput = document.getElementById("date");
+    const today = new Date();
+    const localToday = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0")
+    ].join("-");
+
+    dateInput.min = localToday;
+
+    // Rezervasyon e-posta taslağı
+    document.getElementById("reservationForm").addEventListener("submit", event => {
+      event.preventDefault();
+
+      if (!event.target.reportValidity()) return;
+
+      const data = new FormData(event.target);
+
+      const subject = encodeURIComponent("MINOA CAFÉ - Rezervasyon Talebi");
+      const body = encodeURIComponent(
+        "Yeni rezervasyon talebi\n\n" +
+        "Ad Soyad: " + data.get("name") + "\n" +
+        "Telefon: " + data.get("phone") + "\n" +
+        "Tarih: " + data.get("date") + "\n" +
+        "Saat: " + data.get("time") + "\n" +
+        "Kişi sayısı: " + data.get("people") + "\n" +
+        "Not: " + (data.get("message") || "Yok")
+      );
+
+      alert("E-posta uygulamanızda rezervasyon taslağı açılacak. Göndermeden önce kontrol edin.");
+
+      window.location.href =
+        "mailto:demo@minoacafe.com?subject=" + subject + "&body=" + body;
+    });
+
+    // Yukarı çık butonu
+    const backTop = document.getElementById("backTop");
+
+    window.addEventListener("scroll", () => {
+      backTop.style.display = window.scrollY > 400 ? "block" : "none";
+    });
+
+    backTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Dinamik yıl
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
